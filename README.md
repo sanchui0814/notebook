@@ -175,3 +175,7 @@ reseeded with a `Default` directory on next launch).
 node scripts/gen-icon.mjs
 npx tauri icon src-tauri/icons/source.png
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
