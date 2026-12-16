@@ -1,0 +1,51 @@
+/* ---------- Design tokens ---------- */
+:root {
+  /* surfaces */
+  --sidebar-bg: #f5f5f7;
+  --list-bg: #fafafb;
+  --editor-bg: #ffffff;
+  --hover-bg: rgba(0, 0, 0, 0.045);
+  --active-bg: rgba(0, 0, 0, 0.07);
+  --selected-bg: #e6e6eb;
+  --accent-bg: #0a7aff;
+  --accent-bg-hover: #2b8dff;
+  --accent-bg-strong: #0064d8;
+  --accent-soft: rgba(10, 122, 255, 0.12);
+
+  /* text */
+  --text: #1d1d1f;
+  --text-secondary: #636368;
+  --text-tertiary: #98989f;
+  --text-on-accent: #ffffff;
+  --text-danger: #ff3b30;
+
+  /* lines & shadows */
+  --divider: rgba(0, 0, 0, 0.08);
+  --divider-strong: rgba(0, 0, 0, 0.14);
+  --menu-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.12),
+    0 12px 32px rgba(0, 0, 0, 0.18),
+    0 2px 6px rgba(0, 0, 0, 0.08);
+  --modal-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.1),
+    0 24px 60px rgba(0, 0, 0, 0.28);
+
+  /* radii */
+  --r-control: 7px;
+  --r-row: 7px;
+  --r-menu: 8px;
+  --r-modal: 12px;
+
+  /* dimensions */
+  --sidebar-w: 248px;
+  --list-w: 300px;
+  --row-h: 28px;
+
+  /* type */
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
+  --font-mono:
+    ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", monospace;
+}

@@ -1,0 +1,95 @@
+/* ================= Markdown preview ================= */
+.markdown-body {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text);
+  word-wrap: break-word;
+}
+
+.markdown-body > :first-child { margin-top: 0; }
+.markdown-body > :last-child { margin-bottom: 0; }
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+  margin: 1.35em 0 0.5em;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.markdown-body h1 { font-size: 1.7em; padding-bottom: 0.28em; border-bottom: 0.5px solid var(--divider); }
+.markdown-body h2 { font-size: 1.4em; }
+.markdown-body h3 { font-size: 1.18em; }
+.markdown-body h4 { font-size: 1.02em; }
+.markdown-body h5,
+.markdown-body h6 { font-size: 0.92em; color: var(--text-secondary); }
+
+.markdown-body p { margin: 0.6em 0; }
+
+.markdown-body a {
+  color: var(--accent-bg-strong);
+  text-decoration: none;
+}
+
+.markdown-body a:hover { text-decoration: underline; }
+
+.markdown-body strong { font-weight: 700; }
+.markdown-body em { font-style: italic; }
+.markdown-body del { color: var(--text-tertiary); }
+
+.markdown-body ul,
+.markdown-body ol {
+  margin: 0.55em 0;
+  padding-left: 1.5em;
+}
+
+.markdown-body li { margin: 0.22em 0; }
+.markdown-body li > ul,
+.markdown-body li > ol { margin: 0.22em 0; }
+
+.markdown-body blockquote {
+  margin: 0.7em 0;
+  padding: 0.15em 0 0.15em 14px;
+  border-left: 3px solid rgba(0, 0, 0, 0.18);
+  color: var(--text-secondary);
+}
+
+.markdown-body code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: rgba(0, 0, 0, 0.055);
+  border-radius: 4px;
+  padding: 0.15em 0.4em;
+}
+
+.markdown-body pre {
+  margin: 0.8em 0;
+  padding: 13px 15px;
+  background: #f5f5f7;
+  border: 0.5px solid var(--divider);
+  border-radius: 9px;
+  overflow-x: auto;
+}
+
+.markdown-body pre code {
+  background: none;
+  padding: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.markdown-body hr {
+  border: 0;
+  height: 0.5px;
+  background: var(--divider-strong);
+  margin: 1.4em 0;
+}
+
+.markdown-body img {
+  max-width: 100%;
+  border-radius: 8px;
+}

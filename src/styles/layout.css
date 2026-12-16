@@ -1,0 +1,333 @@
+/* ---------- Reset & base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: default;
+}
+
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* ---------- Full-viewport three-pane layout ---------- */
+.panes {
+  height: 100vh;
+  display: flex;
+}
+
+.sidebar,
+.list-pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  position: relative;
+}
+
+.sidebar {
+  width: var(--sidebar-w);
+  flex: 0 0 var(--sidebar-w);
+  background: var(--sidebar-bg);
+  border-right: 0.5px solid var(--divider);
+}
+
+.list-pane {
+  width: var(--list-w);
+  flex: 0 0 var(--list-w);
+  background: var(--list-bg);
+  border-right: 0.5px solid var(--divider);
+}
+
+.pane-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* collapsed rail (shared) */
+.pane-rail {
+  display: none;
+}
+
+.rail-btn {
+  width: 30px;
+  height: 30px;
+}
+
+.rail-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* note list collapsed: the pane disappears completely;
+   the editor exposes an edge tab to bring it back */
+.list-pane.collapsed {
+  display: none;
+}
+
+/* sidebar collapsed: icon-only rail — directories show just the folder icon */
+.sidebar.collapsed {
+  width: 56px !important;
+  flex-basis: 56px !important;
+  min-width: 56px;
+}
+
+.sidebar.collapsed .pane-rail {
+  order: -1; /* pin the expand button to the top of the rail */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0 6px;
+  border-bottom: 0.5px solid var(--divider);
+}
+
+.sidebar.collapsed .sidebar-section-label {
+  display: none;
+}
+
+.sidebar.collapsed .scroll-body {
+  padding: 6px 8px;
+}
+
+.sidebar.collapsed .tree-row {
+  width: 100%; /* buttons otherwise shrink-to-fit once their text is hidden */
+  justify-content: center;
+  padding: 0 !important; /* override the inline indent used by sub rows */
+  gap: 0;
+}
+
+/* center the sole visible icon regardless of hidden sibling spans */
+.sidebar.collapsed .tree-icon {
+  margin: 0 auto;
+}
+
+.sidebar.collapsed .chevron,
+.sidebar.collapsed .row-actions,
+.sidebar.collapsed .tree-meta,
+.sidebar.collapsed .tree-name {
+  display: none;
+}
+
+.sidebar.collapsed .tree-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.sidebar.collapsed .sidebar-footer {
+  padding: 8px 0 10px;
+}
+
+.sidebar.collapsed .sidebar-footer .tree-row {
+  justify-content: center;
+  padding: 0;
+}
+
+/* trash count becomes a corner badge on the icon */
+.sidebar.collapsed .trash-row {
+  position: relative;
+}
+
+.sidebar.collapsed .trash-row .badge {
+  position: absolute;
+  top: 0;
+  left: calc(50% + 6px);
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+}
+
+/* drag resizer between panes */
+.pane-resizer {
+  flex: 0 0 6px;
+  position: relative;
+  cursor: col-resize;
+  z-index: 6;
+  margin-right: -6px; /* overlap the pane's border-right without shifting layout */
+}
+
+.pane-resizer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 2.5px;
+  width: 1px;
+  background: transparent;
+  transition: background 0.12s ease;
+}
+
+.pane-resizer:hover::before,
+.pane-resizer.dragging::before {
+  width: 2px;
+  left: 2px;
+  background: var(--accent-bg);
+}
+
+.editor-pane {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--editor-bg);
+  min-height: 0;
+  position: relative;
+}
+
+.editor-body {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* edge tab that restores the hidden note list, pinned to the editor's left edge */
+.edge-expand {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 64px;
+  border: 0.5px solid var(--divider);
+  border-left: 0;
+  border-radius: 0 7px 7px 0;
+  background: var(--list-bg);
+  color: var(--text-tertiary);
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.06);
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.edge-expand svg {
+  width: 13px;
+  height: 13px;
+}
+
+.edge-expand:hover {
+  background: var(--hover-bg);
+  color: var(--text);
+}
+
+.editor-pane.list-collapsed .edge-expand {
+  display: inline-flex;
+}
+
+/* ---------- Pane headers ---------- */
+.pane-header {
+  flex: 0 0 auto;
+  padding: 14px 16px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+
+.pane-header .pane-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pane-header .pane-subtitle {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+}
+
+/* ---------- Scrollable bodies ---------- */
+.scroll-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  /* Long wrapping names must never produce a horizontal scrollbar. */
+  overflow-x: hidden;
+  padding: 4px 8px 12px;
+}
+
+.scroll-body::-webkit-scrollbar,
+.preview-scroll::-webkit-scrollbar,
+.modal-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scroll-body::-webkit-scrollbar-thumb,
+.preview-scroll::-webkit-scrollbar-thumb,
+.modal-body::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.scroll-body::-webkit-scrollbar-thumb:hover,
+.preview-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+  background-clip: content-box;
+}
+
+/* ---------- Empty states ---------- */
+.empty-state {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 32px;
+  text-align: center;
+  color: var(--text-tertiary);
+  user-select: none;
+}
+
+.empty-state .empty-icon {
+  color: var(--text-tertiary);
+  opacity: 0.55;
+}
+
+.empty-state .empty-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.empty-state .empty-hint {
+  font-size: 12.5px;
+  line-height: 1.6;
+  max-width: 240px;
+}
