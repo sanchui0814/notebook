@@ -5,8 +5,8 @@ use crate::models::{Item, ItemType, SnapNode};
 use crate::AppError;
 
 /// Thin SQLite wrapper. The whole app uses two tables:
-/// `items` mirrors the demo's IndexedDB records, `settings` stores key/value
-/// app state such as the password hash.
+/// `items` stores directories, subdirectories, and notes; `settings` stores
+/// key/value app state such as the password hash.
 pub struct Repo {
     conn: Connection,
 }

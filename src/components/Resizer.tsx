@@ -2,7 +2,7 @@ import type { PointerEvent as ReactPointerEvent } from 'react';
 import { LIST_BOUNDS, SIDEBAR_BOUNDS } from '../lib/types';
 import { useNotebook } from '../state/notebook';
 
-// Pointer-capture drag, ported from the demo's setupResizers().
+// Pointer-capture drag for resizing adjacent panes.
 export function Resizer({ which }: { which: 'sidebar' | 'list' }) {
   const nb = useNotebook();
 

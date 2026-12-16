@@ -1,7 +1,11 @@
-// Port of the demo's dependency-free Markdown renderer.
+// Dependency-free Markdown renderer.
 // Supports: headings, bold, italic, strikethrough, inline code, links,
 // fenced/indented code blocks, ordered/unordered lists, blockquotes, hr.
 // All raw text is HTML-escaped before any markup is applied.
+// Link and image URLs are restricted to a small scheme allowlist.
+
+const LINK_SCHEMES = new Set(['http', 'https', 'mailto']);
+const IMAGE_SCHEMES = new Set(['http', 'https']);
 
 export function escapeHtml(str: string): string {
   return str
@@ -12,20 +16,64 @@ export function escapeHtml(str: string): string {
     .replace(/'/g, '&#39;');
 }
 
+function unescapeHtml(str: string): string {
+  return str
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+}
+
+/** Return an attribute-safe URL, or null if the scheme is not allowed. */
+export function sanitizeUrl(
+  escapedUrl: string,
+  schemes: Set<string>,
+  allowHash = false,
+): string | null {
+  const decoded = unescapeHtml(escapedUrl).trim();
+  if (!decoded) return null;
+
+  // Drop controls/whitespace so values like "java\\nscript:" cannot sneak through.
+  const normalized = decoded.replace(/[\u0000-\u001F\u007F\s]+/g, '');
+  if (!normalized) return null;
+
+  if (allowHash && normalized.startsWith('#')) {
+    return escapeHtml(normalized);
+  }
+
+  // Protocol-relative and bare relative URLs are rejected in this local app.
+  if (normalized.startsWith('//') || normalized.startsWith('/') || normalized.startsWith('./') || normalized.startsWith('../')) {
+    return null;
+  }
+
+  const schemeMatch = normalized.match(/^([a-zA-Z][a-zA-Z0-9+.-]*):/);
+  if (!schemeMatch) return null;
+
+  const scheme = schemeMatch[1].toLowerCase();
+  if (!schemes.has(scheme)) return null;
+
+  return escapeHtml(normalized);
+}
+
 function inline(text: string): string {
   let s = escapeHtml(text);
 
   s = s.replace(/`([^`]+)`/g, (_m, code: string) => `<code>${code}</code>`);
 
-  s = s.replace(
-    /!\[([^\]]*)\]\(([^)\s]+)\)/g,
-    (_m, alt: string, url: string) => `<img src="${url}" alt="${alt}">`,
-  );
-  s = s.replace(
-    /\[([^\]]+)\]\(([^)\s]+)\)/g,
-    (_m, label: string, url: string) =>
-      `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`,
-  );
+  // Allow one level of parentheses in destination URLs.
+  const dest = String.raw`((?:[^()\s]|\([^()\s]*\))+)`;
+
+  s = s.replace(new RegExp(String.raw`!\[([^\]]*)\]\(${dest}\)`, 'g'), (_m, alt: string, url: string) => {
+    const safe = sanitizeUrl(url, IMAGE_SCHEMES);
+    return safe ? `<img src="${safe}" alt="${alt}">` : alt;
+  });
+  s = s.replace(new RegExp(String.raw`\[([^\]]+)\]\(${dest}\)`, 'g'), (_m, label: string, url: string) => {
+    const safe = sanitizeUrl(url, LINK_SCHEMES, true);
+    return safe
+      ? `<a href="${safe}" target="_blank" rel="noopener noreferrer">${label}</a>`
+      : label;
+  });
 
   s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   s = s.replace(/__([^_]+)__/g, '<strong>$1</strong>');

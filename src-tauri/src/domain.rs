@@ -1,6 +1,6 @@
-// Domain rules, ported one-to-one from the web MVP's js/model.js.
+// Domain rules for directories, subdirectories, notes, trash, and naming.
 // All operations load the full item set, mutate it in memory and persist the
-// dirty records — SQLite is the durable replacement for IndexedDB.
+// dirty records to SQLite.
 
 use std::collections::HashSet;
 use uuid::Uuid;
@@ -879,7 +879,7 @@ pub fn move_item(repo: &Repo, id: &str, target_id: Option<&str>) -> Result<(), A
     Ok(())
 }
 
-/* ---------------- tests (ported from demo/test/model.test.mjs) ---------------- */
+/* ---------------- tests ---------------- */
 
 #[cfg(test)]
 mod tests {

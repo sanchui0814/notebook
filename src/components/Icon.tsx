@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-// React port of demo/js/ui/icons.js — same stroke style, currentColor.
+// Inline SVG icons: stroke style, currentColor.
 const PATHS: Record<string, ReactNode> = {
   folder: (
     <path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.2h9A1.5 1.5 0 0 1 21 9.7v7.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" />

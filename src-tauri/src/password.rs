@@ -4,7 +4,7 @@ use rand_core::OsRng;
 
 use crate::AppError;
 
-/// Default passcode per spec §4; seeded on first launch until the user changes it.
+/// Default passcode seeded on first launch until the user changes it.
 pub const DEFAULT_PASSWORD: &str = "123456";
 
 pub fn hash_password(password: &str) -> Result<String, AppError> {
